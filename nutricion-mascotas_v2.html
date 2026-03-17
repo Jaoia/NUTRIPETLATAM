@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriPet Colombia | Consultoría Nutricional Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde:#2D6A4F; --verde2:#52B788; --verde3:#95D5B2; --crema:#FAF3E0;
+  --dorado:#C8963E; --cafe:#5C3D2E; --gris:#4A5568; --blanco:#fff;
+  --shadow:0 4px 24px rgba(45,106,79,0.13); --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans','Segoe UI','Helvetica Neue',Arial,sans-serif;background:var(--crema);color:var(--cafe);min-height:100vh;}
+
+header{background:linear-gradient(135deg,var(--verde),#1B4332);color:#fff;padding:22px 40px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(0,0,0,.2);}
+.logo{display:flex;align-items:center;gap:14px;}
+.logo-icon{font-size:38px;}
+.logo-text h1{font-family:'Playfair Display','Georgia',serif;font-size:24px;font-weight:700;}
+.logo-text span{font-size:11px;opacity:.75;letter-spacing:2px;text-transform:uppercase;}
+.badge-h{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:7px 15px;border-radius:30px;font-size:11px;letter-spacing:1px;text-transform:uppercase;}
+
+.container{max-width:1100px;margin:0 auto;padding:36px 22px;}
+
+.steps{display:flex;align-items:center;justify-content:center;margin-bottom:36px;}
+.step{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.step-circle{width:40px;height:40px;border-radius:50%;background:#D1E8D9;color:var(--verde);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;border:2px solid #D1E8D9;transition:all .3s;}
+.step.active .step-circle{background:var(--verde);color:#fff;border-color:var(--verde);box-shadow:0 0 0 4px rgba(45,106,79,.2);}
+.step.done .step-circle{background:var(--verde2);color:#fff;border-color:var(--verde2);}
+.step-label{font-size:11px;color:var(--gris);font-weight:500;white-space:nowrap;}
+.step.active .step-label{color:var(--verde);font-weight:600;}
+.step-line{width:70px;height:2px;background:#D1E8D9;margin-bottom:18px;}
+.step-line.done{background:var(--verde2);}
+
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:30px;margin-bottom:22px;}
+.card-title{font-family:'Playfair Display','Georgia',serif;font-size:21px;color:var(--verde);margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.form-row-3{grid-template-columns:1fr 1fr 1fr;}
+.form-group{display:flex;flex-direction:column;gap:7px;}
+.form-group label{font-size:12px;font-weight:600;color:var(--gris);text-transform:uppercase;letter-spacing:.8px;}
+.form-group input,.form-group select{padding:11px 14px;border:2px solid #E8F5EE;border-radius:10px;font-family:inherit;font-size:15px;color:var(--cafe);background:#FAFFFE;transition:border .2s;outline:none;}
+.form-group input:focus,.form-group select:focus{border-color:var(--verde2);background:#fff;}
+.help-text{font-size:11px;color:#999;margin-top:1px;}
+
+.pet-selector{display:flex;gap:18px;margin-bottom:22px;}
+.pet-card{flex:1;border:3px solid #E8F5EE;border-radius:var(--r);padding:22px;cursor:pointer;text-align:center;transition:all .22s;background:#fff;}
+.pet-card:hover{border-color:var(--verde2);transform:translateY(-2px);}
+.pet-card.selected{border-color:var(--verde);background:linear-gradient(135deg,#F0FFF4,#E8FFF2);box-shadow:0 4px 20px rgba(45,106,79,.14);}
+.pet-card .pe{font-size:54px;margin-bottom:9px;display:block;}
+.pet-card h3{font-family:'Playfair Display','Georgia',serif;font-size:19px;color:var(--verde);}
+.pet-card p{font-size:12px;color:var(--gris);margin-top:4px;}
+
+.diet-selector{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:18px;}
+.diet-opt{border:2px solid #E8F5EE;border-radius:12px;padding:16px 12px;cursor:pointer;text-align:center;transition:all .2s;background:#fff;}
+.diet-opt:hover{border-color:var(--verde2);}
+.diet-opt.selected{border-color:var(--verde);background:#F0FFF4;}
+.diet-opt .di{font-size:28px;margin-bottom:7px;display:block;}
+.diet-opt h4{font-size:13px;font-weight:600;color:var(--verde);}
+.diet-opt p{font-size:11px;color:var(--gris);margin-top:3px;}
+
+.pat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.pat-check{display:flex;align-items:center;gap:9px;padding:11px 13px;border:2px solid #E8F5EE;border-radius:10px;cursor:pointer;transition:all .2s;background:#fff;}
+.pat-check:hover{border-color:var(--verde2);}
+.pat-check.selected{border-color:var(--dorado);background:#FFFDF0;}
+.chkbox{width:20px;height:20px;border:2px solid #CBD5E0;border-radius:5px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;font-size:12px;}
+.pat-check.selected .chkbox{background:var(--dorado);border-color:var(--dorado);color:#fff;}
+.pat-check span{font-size:13px;font-weight:500;}
+
+.btn{padding:13px 30px;border-radius:50px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .22s;letter-spacing:.4px;}
+.btn-primary{background:var(--verde);color:#fff;}
+.btn-primary:hover{background:#1B4332;transform:translateY(-1px);box-shadow:0 6px 20px rgba(45,106,79,.3);}
+.btn-secondary{background:transparent;color:var(--verde);border:2px solid var(--verde);}
+.btn-secondary:hover{background:#F0FFF4;}
+.btn-gold{background:var(--dorado);color:#fff;}
+.btn-gold:hover{background:#A37830;}
+.btn-whats{background:#25D366;color:#fff;}
+.btn-whats:hover{background:#128C7E;}
+.btn-row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px;}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important;}
+
+.res-header{background:linear-gradient(135deg,var(--verde),#1B4332);color:#fff;padding:30px;border-radius:var(--r) var(--r) 0 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.res-titulo h2{font-family:'Playfair Display','Georgia',serif;font-size:26px;margin-bottom:4px;}
+.res-titulo p{opacity:.8;font-size:13px;}
+.mascota-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:9px 18px;border-radius:50px;font-size:13px;font-weight:500;}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0;}
+.stat-card{background:#fff;border-radius:12px;padding:16px;text-align:center;box-shadow:var(--shadow);}
+.stat-val{font-family:'Playfair Display','Georgia',serif;font-size:26px;color:var(--verde);font-weight:700;}
+.stat-label{font-size:10px;color:var(--gris);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;}
+
+.week-tabs{display:flex;gap:7px;margin-bottom:18px;flex-wrap:wrap;}
+.week-tab{padding:9px 22px;border-radius:50px;border:2px solid #E8F5EE;background:#fff;cursor:pointer;font-weight:600;font-size:13px;color:var(--gris);transition:all .2s;}
+.week-tab:hover{border-color:var(--verde2);color:var(--verde);}
+.week-tab.active{background:var(--verde);border-color:var(--verde);color:#fff;}
+.week-tab:disabled{opacity:.5;cursor:not-allowed;}
+
+.days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:22px;}
+.day-btn{border-radius:10px;border:2px solid #E8F5EE;background:#fff;cursor:pointer;font-weight:600;font-size:13px;color:var(--gris);transition:all .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 4px;}
+.day-btn .dn{font-size:17px;font-weight:700;}
+.day-btn .dl{font-size:9px;text-transform:uppercase;opacity:.7;}
+.day-btn:hover{border-color:var(--verde2);transform:scale(1.04);}
+.day-btn.active{background:var(--verde);border-color:var(--verde);color:#fff;}
+.day-btn.loaded{border-color:var(--verde3);}
+
+.day-detail-card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:22px;}
+.day-detail-header{background:linear-gradient(90deg,var(--verde3),var(--verde2));padding:16px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.day-detail-header h3{font-family:'Playfair Display','Georgia',serif;font-size:19px;color:var(--verde);}
+.day-kcal-bar{font-size:12px;color:var(--cafe);font-weight:600;}
+
+.comidas-container{padding:0;}
+.comida-bloque{border-bottom:1px solid #F0F4F1;padding:20px 24px;}
+.comida-bloque:last-child{border-bottom:none;}
+.comida-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
+.comida-time{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--verde2);font-weight:700;}
+.comida-kcal-badge{background:#F0FFF4;border:1px solid var(--verde3);border-radius:20px;padding:3px 12px;font-size:11px;color:var(--verde);font-weight:700;}
+.comida-name{font-size:18px;font-weight:700;color:var(--cafe);margin-bottom:6px;}
+.comida-desc{font-size:13px;color:var(--gris);line-height:1.6;margin-bottom:12px;}
+
+.ing-table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:13px;}
+.ing-table thead tr{background:#F0FFF4;}
+.ing-table th{padding:7px 12px;text-align:left;font-weight:700;color:var(--verde);font-size:11px;text-transform:uppercase;letter-spacing:.6px;}
+.ing-table td{padding:7px 12px;border-bottom:1px solid #F0F4F1;color:var(--cafe);}
+.ing-table tbody tr:hover{background:#FAFFFE;}
+.ing-table td:nth-child(2){font-weight:700;color:var(--verde);text-align:center;}
+.ing-table td:nth-child(3){font-size:12px;color:var(--gris);}
+
+.tag{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;display:inline-block;margin-left:4px;}
+.tag-p{background:#FEF3C7;color:#92400E;}
+.tag-v{background:#D1FAE5;color:#065F46;}
+.tag-o{background:#EDE9FE;color:#5B21B6;}
+.tag-c{background:#DBEAFE;color:#1E40AF;}
+.tag-f{background:#FFF7ED;color:#C2410C;}
+.tag-vi{background:#FCE7F3;color:#9D174D;}
+
+.sem-pill{display:inline-flex;align-items:center;gap:6px;background:#F0FFF4;border:1px solid var(--verde2);border-radius:20px;padding:5px 13px;font-size:12px;color:var(--verde);font-weight:600;margin-bottom:14px;}
+
+.alert-box{background:#FFFBEB;border:2px solid #FCD34D;border-radius:12px;padding:14px 18px;margin-bottom:18px;display:flex;gap:11px;align-items:flex-start;}
+.alert-icon{font-size:20px;flex-shrink:0;}
+.alert-text h4{font-size:13px;font-weight:700;color:#92400E;margin-bottom:3px;}
+.alert-text p{font-size:12px;color:#78350F;line-height:1.5;}
+
+.suplem-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-top:14px;}
+.suplem-card{border:1px solid #E8F5EE;border-radius:10px;padding:13px;background:#fff;}
+.suplem-card .se{font-size:22px;margin-bottom:5px;display:block;}
+.suplem-card h5{font-size:13px;font-weight:700;color:var(--verde);}
+.suplem-card p{font-size:11px;color:var(--gris);margin-top:2px;line-height:1.5;}
+
+.lista-negra{background:#FFF5F5;border:2px solid #FC8181;border-radius:12px;padding:14px 18px;margin-top:14px;}
+.lista-negra h4{color:#C53030;font-size:13px;font-weight:700;margin-bottom:9px;}
+.ln-items{display:flex;flex-wrap:wrap;gap:7px;}
+.proh-tag{background:#FED7D7;color:#C53030;padding:3px 11px;border-radius:20px;font-size:11px;font-weight:600;}
+
+.acciones-card{background:linear-gradient(135deg,#1B4332,var(--verde));border-radius:var(--r);padding:30px;color:#fff;margin-top:22px;}
+.acciones-card h3{font-family:'Playfair Display','Georgia',serif;font-size:21px;margin-bottom:7px;}
+.acciones-card p{opacity:.8;font-size:13px;margin-bottom:18px;}
+.acciones-btns{display:flex;gap:11px;flex-wrap:wrap;}
+
+/* LOADING */
+#loading{display:none;text-align:center;padding:60px 20px;}
+.spinner{width:54px;height:54px;border:4px solid #D1FAE5;border-top-color:var(--verde);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 18px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-mini{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#F0FFF4;border-radius:8px;font-size:13px;color:var(--verde);}
+.spinner-mini{width:18px;height:18px;border:2px solid #D1FAE5;border-top-color:var(--verde);border-radius:50%;animation:spin .8s linear infinite;}
+
+/* IA BADGE */
+.ia-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#2D6A4F,#52B788);color:#fff;padding:3px 10px;border-radius:12px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+
+/* NOTA PROFESIONAL */
+.nota-prof{background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border:1px solid #93C5FD;border-radius:10px;padding:12px 16px;margin-top:10px;font-size:12px;color:#1E40AF;line-height:1.6;}
+.nota-prof strong{font-weight:700;}
+
+.section{display:none;} .section.active{display:block;}
+
+footer{background:var(--cafe);color:rgba(255,255,255,.7);text-align:center;padding:22px;font-size:11px;margin-top:36px;}
+footer strong{color:#fff;}
+
+@media(max-width:700px){
+  .form-row,.form-row-3,.diet-selector{grid-template-columns:1fr;}
+  .pet-selector{flex-direction:column;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .days-grid{grid-template-columns:repeat(4,1fr);}
+  .suplem-grid{grid-template-columns:1fr 1fr;}
+  .pat-grid{grid-template-columns:1fr;}
+  header{padding:14px 18px;flex-direction:column;gap:9px;text-align:center;}
+  .container{padding:18px 14px;}
+}
+
+@media print{
+  header,.steps,.btn-row,.acciones-card,.week-tabs,.days-grid,footer,#loading,.sem-pill,#seccion1,#seccion2,#seccion3{display:none!important;}
+  body{background:#fff;font-size:12px;}
+  .card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid;}
+  .comida-bloque{page-break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">🌿</span>
+    <div class="logo-text">
+      <h1>NutriPet Colombia</h1>
+      <span>Consultoría Nutricional Profesional</span>
+    </div>
+  </div>
+  <div class="badge-h">AAFCO · FEDIAF 2024 · NRC · WSAVA · IA Profesional</div>
+</header>
+
+<div class="container">
+
+<!-- STEPS -->
+<div class="steps" id="stepsBar">
+  <div class="step active" id="st1"><div class="step-circle">1</div><div class="step-label">Mascota</div></div>
+  <div class="step-line" id="ln1"></div>
+  <div class="step" id="st2"><div class="step-circle">2</div><div class="step-label">Salud</div></div>
+  <div class="step-line" id="ln2"></div>
+  <div class="step" id="st3"><div class="step-circle">3</div><div class="step-label">Alimentación</div></div>
+  <div class="step-line" id="ln3"></div>
+  <div class="step" id="st4"><div class="step-circle">4</div><div class="step-label">Plan Mensual</div></div>
+</div>
+
+<!-- SECCIÓN 1 -->
+<div class="section active" id="seccion1">
+  <div class="card">
+    <div class="card-title">🐾 Datos de tu Mascota</div>
+    <div class="form-group" style="margin-bottom:14px;"><label>¿Es perro o gato?</label></div>
+    <div class="pet-selector">
+      <div class="pet-card selected" id="cardPerro" onclick="selTipo('perro')">
+        <span class="pe">🐶</span><h3>Perro</h3><p>Canis lupus familiaris</p>
+      </div>
+      <div class="pet-card" id="cardGato" onclick="selTipo('gato')">
+        <span class="pe">🐱</span><h3>Gato</h3><p>Felis catus</p>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nombre de la mascota</label>
+        <input type="text" id="nombre" placeholder="Ej: Max, Luna, Copito...">
+      </div>
+      <div class="form-group">
+        <label>Raza</label>
+        <select id="raza"></select>
+      </div>
+    </div>
+    <div class="form-row form-row-3">
+      <div class="form-group">
+        <label>Edad</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input type="number" id="edadNum" placeholder="0" min="0" max="25">
+          <select id="edadUnidad"><option value="meses">Meses</option><option value="anos" selected>Años</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Peso actual (kg)</label>
+        <input type="number" id="peso" placeholder="Ej: 8.5" step="0.1" min="0.5" max="90">
+      </div>
+      <div class="form-group">
+        <label>Sexo</label>
+        <select id="sexo">
+          <option value="macho_entero">Macho entero</option>
+          <option value="macho_castrado">Macho castrado</option>
+          <option value="hembra_entera">Hembra entera</option>
+          <option value="hembra_castrada">Hembra castrada</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nivel de Actividad</label>
+        <select id="actividad">
+          <option value="sedentario">Sedentario (poco ejercicio)</option>
+          <option value="moderado" selected>Moderado (paseos regulares)</option>
+          <option value="activo">Activo (ejercicio frecuente)</option>
+          <option value="muy_activo">Muy activo (deporte/trabajo)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Condición Corporal (BCS)</label>
+        <select id="bcs">
+          <option value="delgado">Muy delgado (BCS 1-3)</option>
+          <option value="ideal" selected>Ideal (BCS 4-5)</option>
+          <option value="sobrepeso">Sobrepeso (BCS 6-7)</option>
+          <option value="obeso">Obeso (BCS 8-9)</option>
+        </select>
+        <span class="help-text">Escala WSAVA/AAHA de condición corporal</span>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Ciudad</label>
+        <select id="ciudad">
+          <option>Bogotá D.C.</option><option>Medellín</option><option>Cali</option>
+          <option>Barranquilla</option><option>Bucaramanga</option><option>Manizales</option>
+          <option>Pereira</option><option>Cartagena</option><option>Santa Marta</option>
+          <option>Pasto</option><option>Otra ciudad</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Nombre del Tutor</label>
+        <input type="text" id="tutor" placeholder="Tu nombre completo">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="irSec(2)">Continuar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 2 -->
+<div class="section" id="seccion2">
+  <div class="card">
+    <div class="card-title">🏥 Estado de Salud y Patologías</div>
+    <p style="color:var(--gris);margin-bottom:18px;font-size:13px;">Selecciona todas las condiciones que apliquen. La IA de NutriPet ajustará el plan nutricional específicamente para estas condiciones.</p>
+    <div class="pat-grid" id="patGrid"></div>
+    <div class="form-row" style="margin-top:18px;">
+      <div class="form-group">
+        <label>Medicamentos actuales</label>
+        <input type="text" id="medicamentos" placeholder="Ej: omeprazol, antibiótico... (opcional)">
+      </div>
+      <div class="form-group">
+        <label>Observaciones adicionales</label>
+        <input type="text" id="observaciones" placeholder="Pelo opaco, vómitos, mucha sed... (opcional)">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="irSec(1)">← Volver</button>
+      <button class="btn btn-primary" onclick="irSec(3)">Continuar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 3 -->
+<div class="section" id="seccion3">
+  <div class="card">
+    <div class="card-title">🍽️ Tipo de Alimentación</div>
+    <div class="diet-selector">
+      <div class="diet-opt selected" id="dietNatural" onclick="selDieta('natural')">
+        <span class="di">🥩</span><h4>Dieta Natural (BARF/Cocida)</h4>
+        <p>Alimentos frescos, crudos o cocidos con cantidades exactas</p>
+      </div>
+      <div class="diet-opt" id="dietComercial" onclick="selDieta('comercial')">
+        <span class="di">🏪</span><h4>Alimento Comercial</h4>
+        <p>Croquetas/latas de marcas disponibles en Colombia</p>
+      </div>
+      <div class="diet-opt" id="dietMixta" onclick="selDieta('mixta')">
+        <span class="di">⚖️</span><h4>Dieta Mixta</h4>
+        <p>Natural en la noche + Comercial en la mañana (50/50)</p>
+      </div>
+    </div>
+    <div id="infoMixta" style="display:none;" class="alert-box">
+      <span class="alert-icon">⏰</span>
+      <div class="alert-text">
+        <h4>Regla de Separación (Dieta Mixta)</h4>
+        <p>Croquetas en la <strong>mañana</strong> y dieta natural en la <strong>noche</strong>. Nunca en el mismo plato. Digestión diferencial: croquetas 10-12h, natural 2-4h.</p>
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:14px;">
+      <div class="form-group">
+        <label>Presupuesto mensual (COP)</label>
+        <select id="presupuesto">
+          <option value="bajo">Bajo (hasta $80.000/mes)</option>
+          <option value="medio" selected>Medio ($80.000 – $200.000/mes)</option>
+          <option value="alto">Alto (más de $200.000/mes)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Suplementos</label>
+        <select id="suplementos">
+          <option value="no">No por ahora</option>
+          <option value="basico" selected>Básicos (Omega-3, calcio)</option>
+          <option value="completo">Completo (todos los indicados)</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="irSec(2)">← Volver</button>
+      <button class="btn btn-primary" onclick="generarPlan()">🌿 Generar Plan con IA Profesional</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="spinner"></div>
+  <p style="color:var(--verde);font-size:17px;font-weight:600;" id="loadingMsg">Analizando variables nutricionales...</p>
+  <p style="color:var(--gris);margin-top:7px;font-size:13px;" id="loadingDetail">Consultando estándares AAFCO · FEDIAF 2024 · NRC 2006 · WSAVA</p>
+</div>
+
+<!-- SECCIÓN 4: RESULTADO -->
+<div class="section" id="seccion4">
+<div id="resultado" style="display:none;">
+
+  <div class="res-header">
+    <div class="res-titulo">
+      <h2 id="res-titulo">Plan Nutricional</h2>
+      <p id="res-subtitulo"></p>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+      <div class="mascota-badge" id="res-badge"></div>
+      <div class="ia-badge">✨ Generado con IA Nutricional</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-val" id="res-rer">—</div><div class="stat-label">RER (kcal/día)</div></div>
+    <div class="stat-card"><div class="stat-val" id="res-rem">—</div><div class="stat-label">EM (kcal/día)</div></div>
+    <div class="stat-card"><div class="stat-val" id="res-gramos">—</div><div class="stat-label">Gramos/día</div></div>
+    <div class="stat-card"><div class="stat-val" id="res-comidas">—</div><div class="stat-label">Comidas/día</div></div>
+  </div>
+
+  <div id="alertasPat"></div>
+
+  <!-- RESUMEN IA -->
+  <div class="card" id="resumenIACard" style="display:none;">
+    <div class="card-title">🤖 Evaluación Nutricional Profesional</div>
+    <div id="resumenIAContenido" style="font-size:14px;color:var(--gris);line-height:1.7;"></div>
+  </div>
+
+  <div class="card" style="padding:22px;">
+    <div class="card-title">📅 Plan Mensual — Selecciona semana y día</div>
+    <div class="week-tabs">
+      <button class="week-tab active" id="tabSem1" onclick="selSemana(1,this)">Semana 1</button>
+      <button class="week-tab" id="tabSem2" onclick="selSemana(2,this)">Semana 2</button>
+      <button class="week-tab" id="tabSem3" onclick="selSemana(3,this)">Semana 3</button>
+      <button class="week-tab" id="tabSem4" onclick="selSemana(4,this)">Semana 4</button>
+    </div>
+    <div class="sem-pill" id="sem-pill">🍗 Semana 1 — Proteína de Ave</div>
+    <div class="days-grid" id="diasGrid"></div>
+    <div class="day-detail-card" id="detalleCard">
+      <div class="day-detail-header">
+        <h3 id="detTitulo">—</h3>
+        <span class="day-kcal-bar" id="detKcal"></span>
+      </div>
+      <div class="comidas-container" id="detComidas">
+        <div style="padding:30px;text-align:center;color:var(--gris);">
+          <div class="spinner" style="margin:0 auto 12px;width:36px;height:36px;border-width:3px;"></div>
+          <p>Generando plan personalizado con IA...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="suplCard">
+    <div class="card-title">💊 Suplementos Recomendados</div>
+    <div class="suplem-grid" id="suplGrid"></div>
+    <div class="lista-negra">
+      <h4>🚫 Alimentos PROHIBIDOS para esta mascota</h4>
+      <div class="ln-items" id="lnItems"></div>
+    </div>
+  </div>
+
+  <div class="acciones-card">
+    <h3>📤 Compartir o Descargar este Plan</h3>
+    <p>Descarga el plan completo o compártelo directamente por WhatsApp con tu cliente.</p>
+    <div class="acciones-btns">
+      <button class="btn btn-gold" onclick="descargarPDF()">📄 Descargar PDF</button>
+      <button class="btn btn-whats" onclick="enviarWhatsApp()">💬 Enviar por WhatsApp</button>
+      <button class="btn btn-secondary" style="color:#fff;border-color:rgba(255,255,255,.5);" onclick="reiniciar()">🔄 Nuevo Plan</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+</div><!-- end container -->
+
+<footer>
+  <strong>NutriPet Colombia</strong> · Consultoría Nutricional con IA Profesional · AAFCO, FEDIAF 2024, NRC 2006, WSAVA · Resolución ICA 061252/2020<br>
+  <span>Toda formulación comercial debe ser supervisada por un profesional matriculado en COMVEZCOL</span>
+</footer>
+
+<script>
+// ====================================================
+// ESTADO GLOBAL
+// ====================================================
+var G = {
+  tipo:'perro', dieta:'natural', patologias:[],
+  rem:0, rer:0, gramos:0, comidas:2,
+  semana:1, dia:1,
+  // Cache de planes generados por IA: clave "semana_dia" -> HTML
+  planCache: {},
+  // Datos del formulario para el prompt
+  datosForm: {}
+};
+
+// ====================================================
+// RAZAS
+// ====================================================
+var RAZAS_PERRO = ["Mestizo / Sin raza definida","Labrador Retriever","Golden Retriever",
+  "Pastor Alemán","Bulldog Francés","Poodle (Caniche)","Beagle","Chihuahua",
+  "Yorkshire Terrier","Boxer","Dálmata","Siberian Husky","Shih Tzu","Schnauzer",
+  "Rottweiler","Dachshund (Salchicha)","Cocker Spaniel","Border Collie","Gran Danés",
+  "Shar Pei","Pitbull / American Staffordshire","Doberman","Maltés","Bichon Frisé",
+  "Pug (Carlino)","Weimaraner","Malamute de Alaska","Samoyedo","Otra raza"];
+
+var RAZAS_GATO = ["Mestizo / Doméstico pelo corto","Mestizo / Doméstico pelo largo",
+  "Persa","Siamés","Maine Coon","Ragdoll","British Shorthair","Bengal","Sphynx",
+  "Scottish Fold","American Shorthair","Abisinio","Birmano","Noruego del Bosque",
+  "Ruso Azul","Angora Turco","Himalayo","Manx","Otra raza"];
+
+var DIAS = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+var DIAS_C = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+
+var PATS = [
+  {id:'irc', label:'🫘 Insuficiencia Renal (IRC)', esp:'ambas'},
+  {id:'obesidad', label:'⚖️ Obesidad / Sobrepeso', esp:'ambas'},
+  {id:'diabetes', label:'💉 Diabetes Mellitus', esp:'ambas'},
+  {id:'alergia', label:'🤧 Alergias Dérmicas/Alimentarias', esp:'ambas'},
+  {id:'pancreatitis', label:'🔥 Pancreatitis', esp:'ambas'},
+  {id:'dalmatian', label:'🌑 Urolitiasis (Dálmata)', esp:'perro'},
+  {id:'artritis', label:'🦴 Artritis / Displasia', esp:'ambas'},
+  {id:'hepatica', label:'🟡 Enfermedad Hepática', esp:'ambas'},
+  {id:'cardiaca', label:'❤️ Enfermedad Cardíaca', esp:'ambas'},
+  {id:'digestivo', label:'🌀 Problemas Digestivos', esp:'ambas'},
+  {id:'dental', label:'🦷 Problemas Dentales', esp:'ambas'},
+  {id:'ninguna', label:'✅ Sin patologías conocidas', esp:'ambas'},
+];
+
+// ====================================================
+// INIT
+// ====================================================
+function initApp(){
+  cargarRazas('perro');
+  cargarPat();
+  actualizarSteps(1);
+}
+
+function cargarRazas(tipo){
+  var sel = document.getElementById('raza');
+  var lista = tipo === 'perro' ? RAZAS_PERRO : RAZAS_GATO;
+  sel.innerHTML = lista.map(function(r){ return '<option value="'+r+'">'+r+'</option>'; }).join('');
+}
+
+function selTipo(tipo){
+  G.tipo = tipo;
+  document.getElementById('cardPerro').classList.toggle('selected', tipo==='perro');
+  document.getElementById('cardGato').classList.toggle('selected', tipo==='gato');
+  cargarRazas(tipo);
+  cargarPat();
+}
+
+// ====================================================
+// PATOLOGÍAS
+// ====================================================
+function cargarPat(){
+  var grid = document.getElementById('patGrid');
+  var html = '';
+  PATS.forEach(function(p){
+    if(p.esp !== 'ambas' && p.esp !== G.tipo) return;
+    html += '<div class="pat-check" id="pat-'+p.id+'" data-patid="'+p.id+'">'
+          + '<div class="chkbox" id="chk-'+p.id+'"></div>'
+          + '<span>'+p.label+'</span></div>';
+  });
+  grid.innerHTML = html;
+  G.patologias = [];
+  grid.onclick = function(e){
+    var el = e.target.closest('[data-patid]');
+    if(el) togglePat(el.getAttribute('data-patid'));
+  };
+}
+
+function togglePat(id){
+  var el = document.getElementById('pat-'+id);
+  var box = document.getElementById('chk-'+id);
+  if(!el) return;
+  if(id === 'ninguna'){
+    G.patologias = ['ninguna'];
+    document.querySelectorAll('.pat-check').forEach(function(e){ e.classList.remove('selected'); });
+    document.querySelectorAll('.chkbox').forEach(function(e){ e.textContent=''; });
+    el.classList.add('selected'); box.textContent = '✓';
+    return;
+  }
+  G.patologias = G.patologias.filter(function(x){ return x !== 'ninguna'; });
+  var ning = document.getElementById('pat-ninguna');
+  var ningbox = document.getElementById('chk-ninguna');
+  if(ning) ning.classList.remove('selected');
+  if(ningbox) ningbox.textContent = '';
+  var idx = G.patologias.indexOf(id);
+  if(idx >= 0){ G.patologias.splice(idx,1); el.classList.remove('selected'); box.textContent = ''; }
+  else { G.patologias.push(id); el.classList.add('selected'); box.textContent = '✓'; }
+}
+
+function selDieta(t){
+  G.dieta = t;
+  ['dietNatural','dietComercial','dietMixta'].forEach(function(id){ document.getElementById(id).classList.remove('selected'); });
+  var map = {natural:'dietNatural', comercial:'dietComercial', mixta:'dietMixta'};
+  document.getElementById(map[t]).classList.add('selected');
+  document.getElementById('infoMixta').style.display = (t==='mixta') ? 'flex' : 'none';
+}
+
+// ====================================================
+// NAVEGACIÓN
+// ====================================================
+function mostrarError(msg, fieldId){
+  var el = document.getElementById(fieldId);
+  if(el){
+    el.style.borderColor = '#FC8181'; el.style.background = '#FFF5F5'; el.focus();
+    var errId = 'err-'+fieldId;
+    var existing = document.getElementById(errId);
+    if(existing) existing.remove();
+    var errEl = document.createElement('div');
+    errEl.id = errId; errEl.textContent = '⚠️ '+msg;
+    errEl.style.cssText = 'color:#C53030;font-size:12px;margin-top:4px;font-weight:600;';
+    el.parentNode.appendChild(errEl);
+    setTimeout(function(){ el.style.borderColor=''; el.style.background=''; var e2=document.getElementById(errId); if(e2) e2.remove(); }, 3000);
+  }
+}
+
+function irSec(n){
+  if(n > 1 && !validar(n-1)) return;
+  document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById('seccion'+n).classList.add('active');
+  actualizarSteps(n);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function validar(n){
+  if(n===1){
+    var nom = document.getElementById('nombre').value.trim();
+    var ps = parseFloat(document.getElementById('peso').value);
+    var ed = parseFloat(document.getElementById('edadNum').value);
+    if(!nom){ mostrarError('Ingresa el nombre de tu mascota', 'nombre'); return false; }
+    if(!ps||ps<=0){ mostrarError('Ingresa un peso válido', 'peso'); return false; }
+    if(isNaN(ed)||ed<0){ mostrarError('Ingresa la edad', 'edadNum'); return false; }
+  }
+  return true;
+}
+
+function actualizarSteps(n){
+  for(var i=1;i<=4;i++){
+    var el = document.getElementById('st'+i);
+    if(!el) continue;
+    el.classList.remove('active','done');
+    if(i<n) el.classList.add('done');
+    else if(i===n) el.classList.add('active');
+    var ln = document.getElementById('ln'+i);
+    if(ln) ln.classList.toggle('done', i<n);
+  }
+}
+
+// ====================================================
+// CÁLCULO ENERGÉTICO
+// ====================================================
+function calcRER(peso){ return Math.round(70 * Math.pow(peso, 0.75)); }
+
+function calcK(){
+  var sexo = document.getElementById('sexo').value;
+  var act = document.getElementById('actividad').value;
+  var bcs = document.getElementById('bcs').value;
+  var en = parseFloat(document.getElementById('edadNum').value)||0;
+  var eu = document.getElementById('edadUnidad').value;
+  var em = eu==='anos' ? en*12 : en;
+  var cast = sexo.indexOf('castrado') >= 0;
+  if(G.tipo==='gato'){
+    if(em < 12) return 2.5;
+    if(bcs==='obeso' || G.patologias.indexOf('obesidad')>=0) return 1.0;
+    if(cast) return 1.2;
+    return 1.4;
+  }
+  if(em < 4) return 3.0;
+  if(em < 12) return 2.0;
+  if(bcs==='obeso' || G.patologias.indexOf('obesidad')>=0) return 1.4;
+  var k = cast ? 1.6 : 1.8;
+  if(act==='sedentario') k -= 0.3;
+  if(act==='activo') k += 0.2;
+  if(act==='muy_activo') k += 0.4;
+  if(bcs==='sobrepeso') k -= 0.2;
+  if(bcs==='delgado') k += 0.2;
+  return Math.round(k*10)/10;
+}
+
+function calcGramos(kcal, dieta){
+  if(dieta==='comercial') return Math.round(kcal/3.5);
+  if(dieta==='natural') return Math.round(kcal/1.5);
+  return Math.round(kcal/2.0);
+}
+
+function calcComidas(){
+  var en = parseFloat(document.getElementById('edadNum').value)||0;
+  var eu = document.getElementById('edadUnidad').value;
+  var em = eu==='anos' ? en*12 : en;
+  if(em < 4) return 4;
+  if(em < 12) return 3;
+  return 2;
+}
+
+function etapaLabel(){
+  var en = parseFloat(document.getElementById('edadNum').value)||0;
+  var eu = document.getElementById('edadUnidad').value;
+  var em = eu==='anos' ? en*12 : en;
+  if(G.tipo==='perro'){
+    if(em<4) return 'Cachorro <4 meses';
+    if(em<12) return 'Cachorro en crecimiento';
+    if(em<84) return 'Perro Adulto';
+    return 'Perro Senior';
+  } else {
+    if(em<12) return 'Gatito en crecimiento';
+    if(em<96) return 'Gato Adulto';
+    return 'Gato Senior';
+  }
+}
+
+function dietaLabel(){
+  if(G.dieta==='natural') return 'Dieta Natural BARF/Cocida';
+  if(G.dieta==='comercial') return 'Alimento Comercial';
+  return 'Dieta Mixta';
+}
+
+// ====================================================
+// RECOPILAR DATOS DEL FORMULARIO
+// ====================================================
+function recopilarDatos(){
+  return {
+    tipo: G.tipo,
+    nombre: document.getElementById('nombre').value.trim(),
+    raza: document.getElementById('raza').value,
+    edadNum: document.getElementById('edadNum').value,
+    edadUnidad: document.getElementById('edadUnidad').value,
+    peso: document.getElementById('peso').value,
+    sexo: document.getElementById('sexo').value,
+    actividad: document.getElementById('actividad').value,
+    bcs: document.getElementById('bcs').value,
+    ciudad: document.getElementById('ciudad').value,
+    tutor: document.getElementById('tutor').value.trim(),
+    medicamentos: document.getElementById('medicamentos').value.trim(),
+    observaciones: document.getElementById('observaciones').value.trim(),
+    patologias: G.patologias,
+    dieta: G.dieta,
+    presupuesto: document.getElementById('presupuesto').value,
+    suplementos: document.getElementById('suplementos').value,
+    etapa: etapaLabel(),
+    rer: G.rer,
+    rem: G.rem,
+    gramos: G.gramos,
+    comidas: G.comidas
+  };
+}
+
+// ====================================================
+// LLAMADA A LA API DE CLAUDE
+// ====================================================
+async function llamarClaudeAPI(prompt, maxTokens) {
+  maxTokens = maxTokens || 1000;
+  var response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-20250514",
+      max_tokens: maxTokens,
+      system: `Eres un nutricionista veterinario profesional colombiano especializado en alimentación de mascotas, con certificaciones en AAFCO, FEDIAF 2024, NRC 2006 y WSAVA. 
+      Tu función es generar planes nutricionales REALES, ESPECÍFICOS y PERSONALIZADOS para cada mascota, considerando su raza, edad, peso, estado de salud, tipo de dieta y presupuesto.
+      IMPORTANTE: Siempre adapta las recomendaciones a las características específicas de la raza (por ejemplo: razas toy tienen metabolismo más rápido, razas gigantes necesitan cuidado en calcio para prevenir displasia, Dálmatas tienen restricción de purinas, Persas pueden tener sensibilidades renales, etc.).
+      Responde SIEMPRE en español colombiano, con información técnica pero comprensible para el tutor.
+      Usa gramos reales basados en el peso del animal. Sé específico con ingredientes disponibles en Colombia.`,
+      messages: [{ role: "user", content: prompt }]
+    })
+  });
+  var data = await response.json();
+  if(data.content && data.content[0]) return data.content[0].text;
+  throw new Error('Error en API: ' + JSON.stringify(data));
+}
+
+// ====================================================
+// GENERAR EVALUACIÓN INICIAL
+// ====================================================
+async function generarEvaluacionInicial(d) {
+  var patLabel = d.patologias.length && d.patologias[0]!=='ninguna'
+    ? d.patologias.join(', ')
+    : 'ninguna';
+
+  var prompt = `Genera una evaluación nutricional profesional BREVE (máximo 200 palabras) para:
+- Mascota: ${d.nombre}, ${d.tipo}, raza: ${d.raza}
+- Edad: ${d.edadNum} ${d.edadUnidad}, Peso: ${d.peso} kg, Sexo: ${d.sexo}
+- Condición corporal (BCS): ${d.bcs}, Actividad: ${d.actividad}
+- Patologías: ${patLabel}
+- Medicamentos: ${d.medicamentos || 'ninguno'}
+- Observaciones: ${d.observaciones || 'ninguna'}
+- Dieta elegida: ${d.dieta}
+- RER calculado: ${d.rer} kcal/día, EM requerido: ${d.rem} kcal/día
+- Cantidad total/día: ${d.gramos}g en ${d.comidas} comidas
+
+Incluye:
+1. Perfil nutricional específico para esta raza y etapa de vida
+2. Consideraciones especiales por las patologías presentes (si las hay)
+3. Un punto clave de atención para el tutor
+4. Recomendación de seguimiento veterinario si aplica
+
+Usa un tono profesional y cálido. No uses listas con viñetas, escribe en párrafos.`;
+
+  return await llamarClaudeAPI(prompt, 600);
+}
+
+// ====================================================
+// GENERAR DÍA CON IA
+// ====================================================
+async function generarDiaConIA(semana, diaNum) {
+  var d = G.datosForm;
+  var cacheKey = semana + '_' + diaNum;
+  if(G.planCache[cacheKey]) return G.planCache[cacheKey];
+
+  var patLabel = d.patologias.length && d.patologias[0]!=='ninguna'
+    ? d.patologias.join(', ')
+    : 'sin patologías';
+
+  // Variación de proteínas por semana
+  var protSemana = '';
+  if(semana === 1) protSemana = 'Semana 1: proteína de ave (pollo o pavo preferiblemente)';
+  else if(semana === 2) protSemana = 'Semana 2: proteína roja o pescado (res magra, sardina o salmón)';
+  else if(semana === 3) protSemana = 'Semana 3: proteína de ave variada (pato, pavo o pollo con variación de corte)';
+  else protSemana = 'Semana 4: proteína mixta o novedosa (conejo, pescado blanco, o combinación)';
+
+  var prompt = `Crea el plan alimenticio DETALLADO para el DÍA ${diaNum} de la ${semana} (${DIAS[diaNum-1]}) para:
+
+MASCOTA: ${d.nombre} | ${d.tipo} | Raza: ${d.raza}
+Edad: ${d.edadNum} ${d.edadUnidad} | Peso: ${d.peso} kg | Sexo: ${d.sexo} | Etapa: ${d.etapa}
+BCS: ${d.bcs} | Actividad: ${d.actividad}
+Patologías: ${patLabel}
+Medicamentos: ${d.medicamentos || 'ninguno'}
+Observaciones del tutor: ${d.observaciones || 'ninguna'}
+Tipo de dieta: ${d.dieta}
+Presupuesto: ${d.presupuesto}
+RER: ${d.rer} kcal/día | EM: ${d.rem} kcal/día | Total: ${d.gramos}g/día | ${d.comidas} comidas/día
+Gramos por comida: ${Math.round(d.gramos/d.comidas)}g | Kcal por comida: ${Math.round(d.rem/d.comidas)} kcal
+
+ROTACIÓN PROTEICA: ${protSemana}
+
+INSTRUCCIONES:
+- Genera ${d.comidas} comidas completas para este día específico
+- Considera las características específicas de la raza ${d.raza} (predisposiciones, sensibilidades, tamaño)
+- Adapta los ingredientes a la patología: ${patLabel}
+- Usa ingredientes REALES disponibles en Colombia con gramos EXACTOS según el peso de la mascota
+- El día ${diaNum} de 7 debe tener una receta DIFERENTE y específica (no genérica)
+- Si hay patologías, ajusta los ingredientes apropiadamente (ej: IRC = bajo fósforo, pancreatitis = baja grasa, diabetes = bajo índice glucémico)
+
+RESPONDE EN ESTE FORMATO JSON EXACTO (sin markdown, solo JSON puro):
+{
+  "titulo_dia": "nombre descriptivo del día",
+  "objetivo_nutricional": "objetivo específico para hoy en 1 línea",
+  "comidas": [
+    {
+      "turno": "☀️ MAÑANA (1ª comida)",
+      "nombre_receta": "nombre específico de la receta",
+      "descripcion": "descripción nutricional profesional de 2-3 líneas explicando por qué esta receta para esta mascota",
+      "kcal": ${Math.round(d.rem/d.comidas)},
+      "gramos_totales": ${Math.round(d.gramos/d.comidas)},
+      "ingredientes": [
+        {"icono": "🍗", "nombre": "nombre ingrediente", "cantidad": "XXg", "preparacion": "cómo preparar y beneficio nutricional específico", "tipo": "proteina"}
+      ],
+      "nota_especial": "nota profesional específica para esta mascota si aplica (puede ser vacío)"
+    }
+  ],
+  "consejo_del_dia": "consejo práctico específico para el tutor de ${d.nombre}"
+}
+
+Para los ${d.comidas} turnos usa: ${d.comidas===2 ? '["☀️ MAÑANA (1ª comida)", "🌙 NOCHE (2ª comida)"]' : '["☀️ MAÑANA (1ª comida)", "🌤️ MEDIODÍA (2ª comida)", "🌙 NOCHE (3ª comida)"]'}
+Tipos de ingrediente: "proteina", "viscera", "vegetal", "cereal", "fruta", "suplemento", "comercial"`;
+
+  var respuesta = await llamarClaudeAPI(prompt, 1000);
+  
+  // Limpiar y parsear JSON
+  var jsonStr = respuesta.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+  // Buscar el primer { y el último }
+  var start = jsonStr.indexOf('{');
+  var end = jsonStr.lastIndexOf('}');
+  if(start >= 0 && end >= 0) jsonStr = jsonStr.substring(start, end+1);
+  
+  var planData = JSON.parse(jsonStr);
+  var html = renderizarDiaPlan(planData, semana, diaNum);
+  G.planCache[cacheKey] = html;
+  return html;
+}
+
+// ====================================================
+// RENDERIZAR DÍA DESDE JSON DE IA
+// ====================================================
+function renderizarDiaPlan(plan, semana, diaNum) {
+  var tipoColors = {
+    'proteina':'tag-p','viscera':'tag-vi','vegetal':'tag-v',
+    'cereal':'tag-c','fruta':'tag-f','suplemento':'tag-o','comercial':'tag-c'
+  };
+  var tipoLabels = {
+    'proteina':'Proteína','viscera':'Víscera','vegetal':'Vegetal',
+    'cereal':'Cereal','fruta':'Fruta','suplemento':'Suplemento','comercial':'Comercial'
+  };
+
+  var html = '';
+  
+  // Objetivo del día
+  if(plan.objetivo_nutricional){
+    html += '<div style="background:#F0FFF4;border-left:4px solid var(--verde2);padding:10px 16px;margin:0 0 0 0;font-size:13px;color:var(--verde);font-weight:600;">🎯 '+plan.objetivo_nutricional+'</div>';
+  }
+
+  plan.comidas.forEach(function(comida){
+    html += '<div class="comida-bloque">';
+    html += '<div class="comida-header">';
+    html += '<span class="comida-time">'+comida.turno+'</span>';
+    html += '<span class="comida-kcal-badge">'+comida.kcal+' kcal · '+comida.gramos_totales+'g</span>';
+    html += '</div>';
+    html += '<div class="comida-name">'+comida.nombre_receta+'</div>';
+    html += '<div class="comida-desc">'+comida.descripcion+'</div>';
+    
+    if(comida.ingredientes && comida.ingredientes.length > 0){
+      html += '<table class="ing-table">';
+      html += '<thead><tr><th>Ingrediente</th><th>Cantidad</th><th>Preparación / Beneficio</th></tr></thead>';
+      html += '<tbody>';
+      comida.ingredientes.forEach(function(ing){
+        var tc = tipoColors[ing.tipo] || 'tag-v';
+        var tl = tipoLabels[ing.tipo] || ing.tipo;
+        html += '<tr>';
+        html += '<td>'+(ing.icono||'🍽️')+' '+ing.nombre+' <span class="tag '+tc+'">'+tl+'</span></td>';
+        html += '<td>'+ing.cantidad+'</td>';
+        html += '<td>'+ing.preparacion+'</td>';
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+    }
+
+    if(comida.nota_especial){
+      html += '<div class="nota-prof">⚕️ <strong>Nota profesional:</strong> '+comida.nota_especial+'</div>';
+    }
+    html += '</div>';
+  });
+
+  // Consejo del día
+  if(plan.consejo_del_dia){
+    html += '<div style="background:#FFFBEB;border:1px solid #FCD34D;border-radius:10px;padding:13px 18px;margin:16px 24px 16px;">';
+    html += '<p style="font-size:13px;color:#92400E;">💡 <strong>Consejo del día:</strong> '+plan.consejo_del_dia+'</p>';
+    html += '</div>';
+  }
+
+  return html;
+}
+
+// ====================================================
+// GENERAR SUPLEMENTOS Y LISTA NEGRA CON IA
+// ====================================================
+async function generarSuplemConIA(d){
+  var patLabel = d.patologias.length && d.patologias[0]!=='ninguna' ? d.patologias.join(', ') : 'ninguna';
+  
+  var prompt = `Para ${d.nombre}, ${d.tipo} raza ${d.raza}, ${d.edadNum} ${d.edadUnidad}, ${d.peso}kg, ${d.bcs}, patologías: ${patLabel}, dieta: ${d.dieta}, suplementos: ${d.suplementos}.
+
+Responde SOLO en JSON puro (sin markdown):
+{
+  "suplementos": [
+    {"emoji": "🐟", "nombre": "nombre suplemento", "descripcion": "dosis exacta y beneficio específico para esta mascota"},
+    ...máximo 5 suplementos relevantes...
+  ],
+  "prohibidos": ["🧅 Cebolla/Ajo", "🍫 Chocolate", ...lista de alimentos prohibidos específica para esta mascota incluyendo los generales más los específicos por raza/patología...]
+}`;
+
+  var respuesta = await llamarClaudeAPI(prompt, 600);
+  var jsonStr = respuesta.replace(/```json\n?/g,'').replace(/```\n?/g,'').trim();
+  var start = jsonStr.indexOf('{'); var end = jsonStr.lastIndexOf('}');
+  if(start>=0&&end>=0) jsonStr=jsonStr.substring(start,end+1);
+  return JSON.parse(jsonStr);
+}
+
+// ====================================================
+// PLAN PRINCIPAL
+// ====================================================
+async function generarPlan(){
+  if(!validar(1)){ irSec(1); return; }
+
+  // Calcular energía
+  var peso = parseFloat(document.getElementById('peso').value);
+  var rer = calcRER(peso);
+  var k = calcK();
+  var rem = Math.round(rer * k);
+  var gramos = calcGramos(rem, G.dieta);
+  var comidas = calcComidas();
+  G.rer=rer; G.rem=rem; G.gramos=gramos; G.comidas=comidas;
+  G.planCache = {};
+
+  // Mostrar loading
+  document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById('loading').style.display = 'block';
+
+  var msgs = [
+    ['Analizando perfil de la raza...', 'Consultando características específicas de '+document.getElementById('raza').value],
+    ['Calculando requerimientos nutricionales...', 'Aplicando estándares AAFCO · FEDIAF 2024 · NRC 2006'],
+    ['Adaptando plan a condición de salud...', 'Ajustando macronutrientes según patologías y estado corporal'],
+    ['Generando recomendaciones personalizadas...', 'Validando con protocolos WSAVA · Resolución ICA 061252/2020']
+  ];
+  var mi = 0;
+  var msgInterval = setInterval(function(){
+    mi = (mi+1) % msgs.length;
+    document.getElementById('loadingMsg').textContent = msgs[mi][0];
+    document.getElementById('loadingDetail').textContent = msgs[mi][1];
+  }, 2200);
+
+  G.datosForm = recopilarDatos();
+  var d = G.datosForm;
+
+  try {
+    // Generar evaluación inicial, primer día y suplementos en paralelo
+    var [evalText, suplData] = await Promise.all([
+      generarEvaluacionInicial(d),
+      generarSuplemConIA(d)
+    ]);
+
+    clearInterval(msgInterval);
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('loading').style.display = 'none';
+
+    // Mostrar sección resultado
+    document.getElementById('seccion4').classList.add('active');
+    actualizarSteps(4);
+
+    var nombre = d.nombre || 'tu mascota';
+    var raza = d.raza;
+    document.getElementById('res-titulo').textContent = 'Plan Nutricional de '+nombre;
+    document.getElementById('res-subtitulo').textContent = raza+' · '+d.edadNum+' '+d.edadUnidad+' · '+d.peso+' kg · '+dietaLabel();
+    document.getElementById('res-badge').textContent = (G.tipo==='perro'?'🐶':'🐱')+' '+etapaLabel();
+    document.getElementById('res-rer').textContent = rer;
+    document.getElementById('res-rem').textContent = rem;
+    document.getElementById('res-gramos').textContent = G.gramos+'g';
+    document.getElementById('res-comidas').textContent = G.comidas+'x';
+
+    // Evaluación IA
+    document.getElementById('resumenIACard').style.display = 'block';
+    document.getElementById('resumenIAContenido').innerHTML = '<p style="white-space:pre-wrap;">'+evalText+'</p>';
+
+    // Alertas patologías
+    mostrarAlertasPat();
+
+    // Suplementos desde IA
+    var suplHtml = '';
+    if(suplData.suplementos){
+      suplData.suplementos.forEach(function(s){
+        suplHtml += '<div class="suplem-card"><span class="se">'+s.emoji+'</span><h5>'+s.nombre+'</h5><p>'+s.descripcion+'</p></div>';
+      });
+    }
+    document.getElementById('suplGrid').innerHTML = suplHtml;
+
+    var lnHtml = '';
+    if(suplData.prohibidos){
+      suplData.prohibidos.forEach(function(p){ lnHtml += '<span class="proh-tag">'+p+'</span>'; });
+    }
+    document.getElementById('lnItems').innerHTML = lnHtml;
+
+    // Mostrar resultado
+    document.getElementById('resultado').style.display = 'block';
+
+    // Cargar semana 1 / día 1
+    renderDias(1);
+    selDia(1);
+
+    window.scrollTo({top:0, behavior:'smooth'});
+
+  } catch(err) {
+    clearInterval(msgInterval);
+    document.getElementById('loading').style.display = 'none';
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
+    document.getElementById('seccion3').classList.add('active');
+    alert('Error generando el plan: '+err.message+'. Por favor intenta de nuevo.');
+    console.error(err);
+  }
+}
+
+// ====================================================
+// SEMANAS Y DÍAS
+// ====================================================
+function selSemana(num, btn){
+  G.semana = num;
+  document.querySelectorAll('.week-tab').forEach(function(t){ t.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  var protLabels = {
+    1: '🍗 Semana 1 — Proteína de Ave (Pollo/Pavo)',
+    2: '🐟 Semana 2 — Proteína Roja/Mar (Res/Sardina/Salmón)',
+    3: '🦆 Semana 3 — Ave Variada (Pato/Pavo/Variación de corte)',
+    4: '🐇 Semana 4 — Proteína Mixta/Novel (Conejo/Pescado blanco)'
+  };
+  document.getElementById('sem-pill').textContent = protLabels[num] || '';
+  renderDias(num);
+  selDia(1);
+}
+
+function renderDias(sem){
+  var grid = document.getElementById('diasGrid');
+  var offset = (sem-1)*7;
+  var html = '';
+  for(var i=0;i<7;i++){
+    var diaNum = i+1;
+    var diaTotal = offset+i+1;
+    var hasCache = G.planCache[(sem+'_'+diaNum)] ? ' loaded' : '';
+    html += '<div class="day-btn'+hasCache+'" id="dayBtn'+i+'" data-dia="'+diaNum+'">'
+          + '<span class="dn">'+diaTotal+'</span>'
+          + '<span class="dl">'+DIAS_C[i]+'</span></div>';
+  }
+  grid.innerHTML = html;
+  grid.onclick = function(e){
+    var el = e.target;
+    while(el && el !== grid){
+      if(el.getAttribute('data-dia')){ selDia(parseInt(el.getAttribute('data-dia'))); return; }
+      el = el.parentElement;
+    }
+  };
+}
+
+async function selDia(diaNum){
+  G.dia = diaNum;
+  document.querySelectorAll('.day-btn').forEach(function(d){ d.classList.remove('active'); });
+  var btn = document.getElementById('dayBtn'+(diaNum-1));
+  if(btn) btn.classList.add('active');
+
+  var sem = G.semana;
+  var diaTotal = (sem-1)*7 + diaNum;
+  document.getElementById('detTitulo').textContent = DIAS[diaNum-1]+' — Semana '+sem+' (Día '+diaTotal+'/28)';
+  var kpComida = Math.round(G.rem / G.comidas);
+  var gPorComida = Math.round(G.gramos / G.comidas);
+  document.getElementById('detKcal').textContent = G.rem+' kcal/día · '+G.gramos+'g totales · '+G.comidas+' comidas de '+gPorComida+'g · '+kpComida+' kcal c/u';
+
+  // Mostrar loading mientras se genera
+  document.getElementById('detComidas').innerHTML = '<div style="padding:30px;text-align:center;color:var(--gris);">'
+    +'<div class="spinner" style="margin:0 auto 12px;width:36px;height:36px;border-width:3px;"></div>'
+    +'<p style="font-size:13px;">Generando plan específico para el '+DIAS[diaNum-1]+' con IA profesional...</p>'
+    +'<p style="font-size:11px;color:#999;margin-top:6px;">Adaptando a '+G.datosForm.raza+' · '+G.datosForm.etapa+'</p>'
+    +'</div>';
+
+  try {
+    var html = await generarDiaConIA(sem, diaNum);
+    document.getElementById('detComidas').innerHTML = html;
+    // Marcar día como cargado
+    if(btn) btn.classList.add('loaded');
+  } catch(err) {
+    document.getElementById('detComidas').innerHTML = '<div style="padding:20px;text-align:center;">'
+      +'<p style="color:#C53030;">⚠️ Error generando el plan. <button onclick="selDia('+diaNum+')" style="color:var(--verde);background:none;border:none;cursor:pointer;font-weight:600;text-decoration:underline;">Reintentar</button></p>'
+      +'<p style="font-size:12px;color:#999;margin-top:6px;">'+err.message+'</p>'
+      +'</div>';
+    console.error(err);
+  }
+}
+
+// ====================================================
+// ALERTAS PATOLOGÍAS
+// ====================================================
+function mostrarAlertasPat(){
+  var c = document.getElementById('alertasPat');
+  if(G.patologias.indexOf('ninguna')>=0 || G.patologias.length===0){ c.innerHTML=''; return; }
+  var mapa = {
+    irc:{t:'Insuficiencia Renal Crónica',m:'Sin huesos crudos (exceso fósforo). Omega-3 aumentado. Proteína de alto valor biológico en cantidades moderadas. Hidratación extra. La IA ajusta todas las recetas para bajo fósforo.'},
+    obesidad:{t:'Obesidad',m:'Ración reducida al 70-80% del EM. Más calabaza para saciedad. Ejercicio supervisado gradual. La IA calcula porciones reducidas con alta saciedad.'},
+    diabetes:{t:'Diabetes Mellitus',m:'Carbohidratos simples al mínimo. Alta proteína + fibra de calabaza. Horarios fijos de comida. La IA elimina cereales refinados y azúcares.'},
+    alergia:{t:'Alergias Dérmicas/Alimentarias',m:'Proteína novel activa. Omega-3 aumentado. Sin colorantes ni conservantes. La IA rotará proteínas hipoalergénicas.'},
+    pancreatitis:{t:'Pancreatitis',m:'Grasa <10% materia seca. Dieta cocida solamente. La IA selecciona solo carnes magras al vapor.'},
+    dalmatian:{t:'Urolitiasis (Dálmata)',m:'Sin vísceras rojas (purinas). Dieta húmeda. La IA evita todos los alimentos altos en purinas.'},
+    artritis:{t:'Artritis/Displasia',m:'Omega-3 terapéutico. Cúrcuma+pimienta negra (perros). Control de peso. La IA incluye antiinflamatorios naturales.'},
+    hepatica:{t:'Enfermedad Hepática',m:'Proteína moderada de fácil digestión. Sin hígado en exceso. La IA ajusta carbohidratos complejos.'},
+    cardiaca:{t:'Enfermedad Cardíaca',m:'Sin sal añadida. Omega-3. Taurina (gatos). L-carnitina (perros grandes). La IA controla sodio total.'},
+    digestivo:{t:'Problemas Digestivos/Colitis',m:'Fibra soluble (calabaza). Dieta cocida blanda. La IA selecciona proteínas de fácil digestión.'},
+    dental:{t:'Problemas Dentales',m:'Huesos carnosos crudos supervisados. La IA evita azúcares y alimentos pegajosos.'},
+  };
+  var html = '';
+  G.patologias.forEach(function(p){
+    if(mapa[p]){
+      html += '<div class="alert-box"><span class="alert-icon">⚕️</span><div class="alert-text">'
+            + '<h4>Ajuste IA para: '+mapa[p].t+'</h4>'
+            + '<p>'+mapa[p].m+'</p></div></div>';
+    }
+  });
+  c.innerHTML = html;
+}
+
+// ====================================================
+// DESCARGA TXT / PDF
+// ====================================================
+function descargarPDF(){
+  var d = G.datosForm;
+  var nombre = d.nombre || 'Mascota';
+  var fecha = new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'});
+  var patLabel = d.patologias.length && d.patologias[0]!=='ninguna' ? d.patologias.join(', ') : 'Sin patologías conocidas';
+
+  var lineas = [];
+  lineas.push('════════════════════════════════════════════════════════');
+  lineas.push('           NUTRIP E T   C O L O M B I A');
+  lineas.push('   Consultoría Nutricional con IA Profesional');
+  lineas.push('   AAFCO · FEDIAF 2024 · NRC 2006 · WSAVA');
+  lineas.push('════════════════════════════════════════════════════════');
+  lineas.push('');
+  lineas.push('PLAN NUTRICIONAL DE: '+nombre.toUpperCase());
+  lineas.push('Generado: '+fecha+'   |   Tutor: '+(d.tutor||'—')+'   |   Ciudad: '+(d.ciudad||'—'));
+  lineas.push('────────────────────────────────────────────────────────');
+  lineas.push('DATOS DE LA MASCOTA:');
+  lineas.push('  Especie:     '+(G.tipo==='perro'?'Perro':'Gato')+' — '+etapaLabel());
+  lineas.push('  Raza:        '+d.raza);
+  lineas.push('  Edad:        '+d.edadNum+' '+d.edadUnidad);
+  lineas.push('  Peso:        '+d.peso+' kg');
+  lineas.push('  Sexo:        '+d.sexo.replace('_',' '));
+  lineas.push('  Actividad:   '+d.actividad);
+  lineas.push('  BCS:         '+d.bcs);
+  lineas.push('  Patologías:  '+patLabel);
+  lineas.push('  Medicament.: '+(d.medicamentos||'Ninguno'));
+  lineas.push('  Obs.:        '+(d.observaciones||'Sin observaciones'));
+  lineas.push('');
+  lineas.push('CÁLCULO ENERGÉTICO (Estándar AAFCO/NRC):');
+  lineas.push('  RER = 70 × '+d.peso+'^0.75 = '+G.rer+' kcal/día');
+  lineas.push('  Factor k = '+calcK()+'  →  EM = '+G.rem+' kcal/día');
+  lineas.push('  Cantidad total/día = '+G.gramos+'g   |   Comidas/día = '+G.comidas);
+  lineas.push('  Por comida = '+Math.round(G.gramos/G.comidas)+'g  ('+Math.round(G.rem/G.comidas)+' kcal)');
+  lineas.push('════════════════════════════════════════════════════════');
+  lineas.push('');
+  
+  // Incluir días cacheados
+  var diasCargados = Object.keys(G.planCache).length;
+  lineas.push('DÍAS CON PLAN DETALLADO GENERADO POR IA: '+diasCargados+' de 28');
+  lineas.push('(Navega por todos los días en la app para generar el plan completo)');
+  lineas.push('');
+
+  for(var key in G.planCache){
+    var parts = key.split('_');
+    var sem = parts[0]; var dia = parseInt(parts[1]);
+    var diaTotal = (parseInt(sem)-1)*7+dia;
+    lineas.push('DÍA '+diaTotal+' (Semana '+sem+', '+DIAS[dia-1]+'):');
+    // Texto limpio del HTML
+    var tmp = document.createElement('div');
+    tmp.innerHTML = G.planCache[key];
+    lineas.push(tmp.textContent.replace(/\s+/g,' ').trim());
+    lineas.push('');
+  }
+
+  lineas.push('════════════════════════════════════════════════════════');
+  lineas.push('NOTA LEGAL: Este plan es orientativo y complementario a la');
+  lineas.push('supervisión veterinaria. Formulación comercial requiere');
+  lineas.push('profesional matriculado en COMVEZCOL. Res. ICA 061252/2020.');
+  lineas.push('════════════════════════════════════════════════════════');
+  lineas.push('NutriPet Colombia | Generado con IA Nutricional Profesional');
+  lineas.push('Fecha: '+fecha);
+
+  var blob = new Blob([lineas.join('\n')], {type:'text/plain;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = 'NutriPet_'+nombre.replace(/\s+/g,'_')+'_PlanMensual.txt';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  setTimeout(function(){ window.print(); }, 800);
+}
+
+// ====================================================
+// WHATSAPP
+// ====================================================
+function enviarWhatsApp(){
+  var d = G.datosForm;
+  var nombre = d.nombre || 'tu mascota';
+  var gCom = Math.round(G.gramos/G.comidas);
+  var kCom = Math.round(G.rem/G.comidas);
+  var msg = '🌿 *Plan Nutricional NutriPet Colombia* ✨ IA Profesional\n'
+    + '━━━━━━━━━━━━━━━━━━━━\n'
+    + '🐾 *Mascota:* '+nombre+' ('+d.raza+')\n'
+    + '📅 *Edad:* '+d.edadNum+' '+d.edadUnidad+' | ⚖️ *Peso:* '+d.peso+' kg\n'
+    + '🍽️ *Dieta:* '+dietaLabel()+'\n'
+    + '🔥 *Calorías/día (EM):* '+G.rem+' kcal\n'
+    + '📦 *Cantidad/día:* '+G.gramos+'g en '+G.comidas+' comidas\n'
+    + '🥣 *Por comida:* '+gCom+'g | '+kCom+' kcal\n'
+    + '━━━━━━━━━━━━━━━━━━━━\n'
+    + (d.patologias.length && d.patologias[0]!=='ninguna' ? '⚕️ *Patologías:* '+d.patologias.join(', ')+'\n' : '')
+    + '━━━━━━━━━━━━━━━━━━━━\n'
+    + '✅ Plan generado con IA Nutricional · AAFCO · FEDIAF 2024 · WSAVA\n'
+    + '📄 Plan personalizado para '+d.raza+' en etapa '+etapaLabel()+'.\n'
+    + '\n*Consultoría NutriPet Colombia* 🌿';
+  window.open('https://wa.me/?text='+encodeURIComponent(msg), '_blank');
+}
+
+// ====================================================
+// REINICIAR
+// ====================================================
+function reiniciar(){
+  G.tipo='perro'; G.dieta='natural'; G.patologias=[];
+  G.rem=0; G.rer=0; G.gramos=0; G.comidas=2; G.semana=1; G.dia=1;
+  G.planCache={}; G.datosForm={};
+  ['nombre','peso','edadNum','tutor','medicamentos','observaciones'].forEach(function(id){
+    document.getElementById(id).value='';
+  });
+  document.getElementById('edadUnidad').value='anos';
+  document.getElementById('sexo').value='macho_entero';
+  document.getElementById('actividad').value='moderado';
+  document.getElementById('bcs').value='ideal';
+  document.getElementById('presupuesto').value='medio';
+  document.getElementById('suplementos').value='basico';
+  document.getElementById('cardPerro').classList.add('selected');
+  document.getElementById('cardGato').classList.remove('selected');
+  cargarRazas('perro');
+  document.getElementById('dietNatural').classList.add('selected');
+  document.getElementById('dietComercial').classList.remove('selected');
+  document.getElementById('dietMixta').classList.remove('selected');
+  document.getElementById('infoMixta').style.display='none';
+  cargarPat();
+  document.getElementById('resultado').style.display='none';
+  document.getElementById('resumenIACard').style.display='none';
+  document.getElementById('alertasPat').innerHTML='';
+  document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById('seccion1').classList.add('active');
+  actualizarSteps(1);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// INIT
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
+</script>
+</body>
+</html>
